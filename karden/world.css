@@ -1,0 +1,6 @@
+/* Karden: written by build.py from world.json. Change world.json, not this file. */
+:root {
+  --accent: #a04a22;
+  --cover-rule: 3px solid var(--accent);
+  --map-paper: #d8c49c;
+}

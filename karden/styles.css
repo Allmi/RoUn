@@ -1,4 +1,5 @@
-/* Karden wiki — Swiss grid: hairlines, large numerals, small dense text. */
+/* RoUn world wikis — Swiss grid: hairlines, large numerals, small dense text.
+   Shared by every world; a world's own colours come from world.css, which build.py writes from world.json. */
 :root {
   color-scheme: light;
   --paper: #e9e9e6;
@@ -7,6 +8,9 @@
   --text: #2b2b29;
   --muted: #6f6f6a;
   --line: #c4c4bf;
+  --accent: var(--ink);          /* one colour per world: page numeral, chapter marker, cover rule */
+  --map-paper: #d8c49c;          /* shows around the map picture while it loads */
+  --cover-rule: 1px solid var(--line);
   --rail: 3.5rem;
   --gutter: clamp(1.25rem, 3vw, 2.5rem);
   --sans: "Pretendard", "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -79,7 +83,7 @@ a:hover { text-decoration-thickness: 2px; }
   transition: background .2s, transform .2s;
 }
 .rail-dots a:hover { background: var(--muted); }
-.rail-dots a.is-current { background: var(--ink); transform: scale(1.35); }
+.rail-dots a.is-current { background: var(--accent); transform: scale(1.35); }
 
 .frame {
   margin-left: var(--rail);
@@ -191,7 +195,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: clamp(3rem, 9vw, 7.5rem) clamp(2rem, 4vw, 3.5rem);
   border-bottom: 1px solid var(--ink);
 }
-.lead .big-no { grid-column: 1 / span 3; font-size: clamp(5.5rem, 15vw, 14rem); }
+.lead .big-no { grid-column: 1 / span 3; color: var(--accent); font-size: clamp(5.5rem, 15vw, 14rem); }
 .lead-title { grid-column: 4 / span 4; align-self: end; }
 .lead-title h1 {
   margin: .7rem 0 0;
@@ -254,7 +258,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .contents a span { color: var(--muted); font: 500 .72rem/1.9 var(--display); }
 .contents a:hover, .contents a.is-current { color: var(--ink); border-top-color: var(--ink); }
-.contents a.is-current span { color: var(--ink); }
+.contents a.is-current { border-top-color: var(--accent); }
+.contents a.is-current span { color: var(--accent); }
 
 /* Chapters */
 .chapter {
@@ -342,7 +347,7 @@ a:hover { text-decoration-thickness: 2px; }
 .map-tools button:hover { background: var(--panel); color: var(--ink); }
 .map-tools button[aria-pressed="true"]:hover { background: #333; color: var(--paper); }
 
-.map-viewport { overflow: auto; border: 1px solid var(--ink); background: #d8c49c; }
+.map-viewport { overflow: auto; border: 1px solid var(--ink); background: var(--map-paper); }
 .map-viewport.is-zoomed { max-height: min(78vh, 54rem); }
 .map-canvas { position: relative; container-type: inline-size; }
 .map-viewport.is-zoomed .map-canvas { width: max(145%, 53rem); }
@@ -449,7 +454,7 @@ a:hover { text-decoration-thickness: 2px; }
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gutter);
   padding: 1.1rem var(--gutter) .95rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--cover-rule);
   color: var(--ink);
   font: 600 .74rem/1.3 var(--sans);
 }
