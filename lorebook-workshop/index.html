@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design, write, and audit Saucepan lorebooks. Download RoUn’s Lorebook Workshop for ChatGPT or Codex Desktop.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="icon.png" type="image/png">
+  <title>RoUn’s Lorebook Workshop</title>
+  <style>
+    :root { color: #242529; background: #f5f2eb; font-family: system-ui, sans-serif; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, footer { width: min(100% - 2.5rem, 65rem); margin-inline: auto; }
+    a { color: #45464b; text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #885608; outline-offset: 4px; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { max-width: 16ch; margin: 0; font-family: Georgia, serif; font-size: clamp(2.65rem, 7.5vw, 5rem); letter-spacing: -.05em; }
+    h2 { margin: 0 0 1.3rem; font-family: Georgia, serif; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+    h3 { margin: 0 0 .55rem; font-size: 1.22rem; }
+    p { margin: .65rem 0; }
+    .home { display: inline-block; margin: 1.25rem 0 1rem; font-size: .92rem; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.6rem; padding: clamp(1.5rem, 5vw, 3.8rem); border-radius: 1.5rem; background: #25262b; color: #fcf9f1; }
+    .hero p { max-width: 44ch; color: #e4dfd4; font-size: 1.06rem; margin: 1rem 0 0; }
+    .hero img { width: clamp(5rem, 23vw, 14rem); height: auto; aspect-ratio: 1; border-radius: 1.1rem; }
+    section { margin-top: 2.6rem; }
+    .section-head { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; justify-content: space-between; }
+    .section-head p { margin-top: 0; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; padding: 1.45rem; background: #fffdf7; border: 1px solid #dbd5c8; border-radius: 1rem; min-width: 0; }
+    .card > p, .card > ol { margin: .55rem 0; }
+    .card ol { padding-inline-start: 1.3rem; }
+    .card li + li { margin-top: .3rem; }
+    .download { display: inline-block; margin: .65rem 0 .8rem; padding: .65rem 1rem; border-radius: .55rem; background: #27282c; color: #fffdf7; font-weight: 650; text-decoration: none; }
+    .download:hover { background: #4b4741; }
+    .note { color: #57534d; font-size: .9rem; }
+    .card > .note:last-child { margin-top: auto; padding-top: .6rem; }
+    pre { width: 100%; padding: .75rem; margin: .6rem 0; overflow-x: auto; background: #f0ede5; border-radius: .4rem; font-size: .85rem; }
+    ul { padding-inline-start: 1.3rem; }
+    li + li { margin-top: .45rem; }
+    footer { margin-block: 2.8rem 1.4rem; padding-block: 1rem; border-top: 1px solid #dbd5c8; font-size: .88rem; color: #57534d; }
+    @media (max-width: 44rem) { .options { grid-template-columns: 1fr; } }
+    @media (max-width: 28rem) { .hero { grid-template-columns: 1fr; } .hero img { grid-row: 1; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../" class="home">← RoUn’s worlds</a>
+    <header class="hero">
+      <div>
+        <h1>RoUn’s Lorebook Workshop</h1>
+        <p>Build Saucepan lorebooks from your setting notes. See what belongs in the bot, what belongs in a card, and whether the lore can support the scenes you want to play.</p>
+      </div>
+      <img src="icon.png" width="1254" height="1254" alt="" />
+    </header>
+
+    <section aria-labelledby="download">
+      <div class="section-head">
+        <h2 id="download">Download</h2>
+        <p><a href="https://github.com/Allmi/RoUn/releases/tag/lorebook-workshop-v0.1.0">Version 0.1.0 · Release notes</a></p>
+      </div>
+      <div class="options">
+        <article class="card">
+          <h3>ChatGPT on the web</h3>
+          <p>For accounts that have <strong>Add ZIP file</strong> in the Plugins menu.</p>
+          <a class="download" href="https://github.com/Allmi/RoUn/releases/download/lorebook-workshop-v0.1.0/roun-lorebook-workshop-0.1.0.zip">Download ChatGPT plugin ZIP</a>
+          <ol>
+            <li>Open <a href="https://chatgpt.com/plugins">Plugins</a> in ChatGPT.</li>
+            <li>Choose <strong>Add ZIP file</strong> and select the ZIP without extracting it.</li>
+            <li>Start a new conversation and select the workshop from the plugin picker.</li>
+          </ol>
+          <p class="note">ZIP import depends on your account or workspace. See <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt">OpenAI’s ZIP import help</a>.</p>
+        </article>
+        <article class="card">
+          <h3>Codex on your computer</h3>
+          <p>Includes the plugin, a local marketplace, and an installation guide.</p>
+          <a class="download" href="https://github.com/Allmi/RoUn/releases/download/lorebook-workshop-v0.1.0/roun-lorebook-workshop-0.1.0-codex.zip">Download Codex bundle</a>
+          <ol>
+            <li>Extract the ZIP to a folder you want to keep.</li>
+            <li>Open a terminal in the extracted folder that contains <code>INSTALL.md</code>. Run:</li>
+          </ol>
+          <pre><code>codex plugin marketplace add .
+codex plugin add roun-lorebook-workshop@roun-local</code></pre>
+          <p>Restart the desktop app, start a new Codex chat, and select the workshop.</p>
+          <p class="note">See <a href="https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli">OpenAI’s local installation help</a> if you need to set up the catalog manually.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it with your own material</h2>
+      <ul>
+        <li>“Here are my town notes. What belongs in the bot itself, and what should be in a lorebook?”</li>
+        <li>“I want this card when the player shows up after closing. Can you check the Hook?”</li>
+        <li>“The bot handles the first visit. Does this lorebook have enough for a player to become a regular?”</li>
+      </ul>
+      <p>Bring a few notes, a chunk, or a Saucepan backup. The workshop can return a plan, paste-ready text, a scoped audit, or a file candidate based on your backup. Apply and check live changes in Saucepan.</p>
+      <p>For updates, download the new release. Your installed copy and any edits you make are yours to manage.</p>
+    </section>
+  </main>
+  <footer>Created by RoUn · Independent workshop for Saucepan creators</footer>
+</body>
+</html>
