@@ -11,6 +11,7 @@ RoUn is the public hub for a collection of AI bot worlds. Each bot has its own r
 
 ## Narrative Engine
 
+- [RoUn's Engine Stack Builder](https://allmi.github.io/RoUn/RoUn%20Narrative%20System/) — build an engine stack for a bot
 - [RoUn Engines Symptom Chunk Index v1.5](https://allmi.github.io/RoUn/RoUn%20Narrative%20System/roun_engines_symptom_chunk_index_v1_5.html) — symptom-first engine chunk finder
 
-To add another bot, create its own `RoUn-<bot-name>` repository, publish its GitHub Pages site, then add a card linking to it in `index.html`.
+To add another bot, create its own `RoUn-<bot-name>` repository, publish its GitHub Pages site, then add a folder for it in `index.html` (the home page is a drawer of folders, one per world, each opening onto its map; map pictures live in `assets/atlas/`).

@@ -1,130 +1,364 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="RoUn is a collection of AI bot worlds, guides, maps, and reference spaces.">
-    <title>RoUn · Bot Worlds &amp; References</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --ink: #f8f5ff;
-        --muted: #c0b7d0;
-        --night: #100d17;
-        --panel: #1b1526;
-        --line: #423453;
-        --accent: #e895ff;
-        --gold: #f6c96a;
-      }
-      * { box-sizing: border-box; }
-      body {
-        min-width: 320px;
-        margin: 0;
-        color: var(--ink);
-        font-family: Georgia, "Times New Roman", serif;
-        line-height: 1.55;
-        background:
-          radial-gradient(ellipse at 15% 0%, #4a2460 0, transparent 39rem),
-          radial-gradient(ellipse at 100% 35%, #27214d 0, transparent 34rem),
-          var(--night);
-      }
-      .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-      header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0; }
-      .wordmark { margin: 0; color: var(--gold); font: 800 1.05rem/1 system-ui, sans-serif; letter-spacing: .11em; text-transform: uppercase; }
-      .tagline { margin: 0; color: var(--muted); font: .87rem/1.3 system-ui, sans-serif; }
-      main { padding: 76px 0 78px; }
-      .eyebrow { margin: 0; color: var(--gold); font: 700 .74rem/1.2 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-      h1 { max-width: 820px; margin: 13px 0 20px; font-size: clamp(3.3rem, 10vw, 8rem); line-height: .88; letter-spacing: -.075em; }
-      .intro { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.35rem); }
-      .section-heading { display: flex; align-items: center; gap: 18px; margin: 84px 0 18px; }
-      .section-heading h2 { margin: 0; font-size: 1.1rem; }
-      .section-heading::after { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); content: ""; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-      .bot {
-        display: flex;
-        min-height: 265px;
-        flex-direction: column;
-        padding: 29px;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: linear-gradient(145deg, #281b36, var(--panel));
-        text-decoration: none;
-        transition: transform .18s ease, border-color .18s ease;
-      }
-      .bot:hover, .bot:focus-visible { transform: translateY(-4px); border-color: var(--accent); }
-      .bot h3 { margin: 12px 0 8px; font-size: 2rem; line-height: 1.02; }
-      .bot p { margin: 0; color: var(--muted); }
-      .open { margin-top: auto; padding-top: 25px; color: var(--gold); font: 700 .9rem/1.2 system-ui, sans-serif; }
-      .empty { min-height: 265px; padding: 29px; border: 1px dashed #5a4a6d; border-radius: 18px; color: var(--muted); }
-      .empty p { margin: 0; } .empty p + p { margin-top: 12px; }
-      footer { padding: 26px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font: .82rem/1.4 system-ui, sans-serif; }
-      @media (max-width: 620px) { .shell { width: min(100% - 28px, 1120px); } header { align-items: flex-start; flex-direction: column; } main { padding-top: 48px; } .section-heading { margin-top: 61px; } }
-    </style>
-  </head>
-  <body>
-    <header class="shell">
-      <p class="wordmark">RoUn</p>
-      <p class="tagline">Bot worlds, maps, and references</p>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoUn: AI bot worlds with their maps and wikis, and the tools behind them.">
+  <title>RoUn — Where to?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <style>
+    /* A drawer of map folders: one folder per world, two for the tools. Open one to see its map and the ways in. */
+    :root {
+      --char: #22211d;     /* the drawer behind the folders */
+      --ink: #26251f;
+      --olive: #8a8672;    /* title folder */
+      --cream: #ddd6c3;    /* paper, cards */
+      --slate: #77838f;
+      --kraft: #a8835a;
+      --dusk: #6f5f68;
+      --tab-h: 13rem;
+      --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-width: 320px;
+      background: var(--char);
+      color: var(--ink);
+      font: 400 .95rem/1.5 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid #f2e9cf; outline-offset: 3px; }
 
-    <main class="shell">
-      <p class="eyebrow">The collection</p>
-      <h1>Places for bots<br>to become worlds.</h1>
-      <p class="intro">RoUn gathers the public maps, living references, and story spaces that belong to each AI bot — with every bot free to grow in its own direction.</p>
+    .drawer {
+      display: flex;
+      height: 100vh;
+      min-height: 40rem;
+      padding-left: 2.25rem;      /* room for the first tab */
+    }
 
-      <section aria-labelledby="bot-spaces">
-        <div class="section-heading"><h2 id="bot-spaces">Bot spaces</h2></div>
-        <div class="grid">
-          <a class="bot" href="https://allmi.github.io/RoUn-Matchmaker-Witch-GM/">
-            <p class="eyebrow">GM · map · wiki</p>
-            <h3>Matchmaker Witch GM</h3>
-            <p>Enter Lysara, explore its interactive city guide, and follow the growing world reference.</p>
-            <span class="open">Visit this bot →</span>
-          </a>
-          <a class="bot" href="https://allmi.github.io/RoUn-Claiming-Arena-RPG/">
-            <p class="eyebrow">RPG · map · wiki</p>
-            <h3>Claiming Arena RPG</h3>
-            <p>Enter the Ring City through its interactive guide and follow the growing world reference.</p>
-            <span class="open">Visit this bot →</span>
-          </a>
-          <a class="bot" href="https://allmi.github.io/RoUn-City-Life/">
-            <p class="eyebrow">City Life · map · wiki</p>
-            <h3>Modern Omegaverse City Life</h3>
-            <p>Bellgrave map and city wiki</p>
-            <span class="open">Visit this bot →</span>
-          </a>
-          <a class="bot" href="karden/">
-            <p class="eyebrow">Shared world · wiki · map</p>
-            <h3>Karden World Wiki</h3>
-            <p>The kingdom behind Jude Ash, Garrick, Ser Vartan and Father Ambrose — in English and Korean.</p>
-            <span class="open">Open the wiki →</span>
-          </a>
-        </div>
-      </section>
-      <section aria-labelledby="engine-spaces">
-        <div class="section-heading"><h2 id="engine-spaces">Narrative Engine</h2></div>
-        <div class="grid">
-          <a class="bot" href="RoUn%20Narrative%20System/roun_engines_symptom_chunk_index_v1_5.html">
-            <p class="eyebrow">Engine · symptom index · v1.5</p>
-            <h3>RoUn Engines Symptom Index</h3>
-            <p>Find the engine chunk that matches a narrative problem, then copy it into your lorebook workflow.</p>
-            <span class="open">Open the index →</span>
-          </a>
-        </div>
-      </section>
-      <section aria-labelledby="creator-tools">
-        <div class="section-heading"><h2 id="creator-tools">Creator tools</h2></div>
-        <div class="grid">
-          <a class="bot" href="lorebook-workshop/">
-            <p class="eyebrow">Saucepan · lorebooks</p>
-            <h3>RoUn’s Lorebook Workshop</h3>
-            <p>Turn setting material into lorebook cards, check Hooks, and see what your bot still needs.</p>
-            <span class="open">Get the workshop →</span>
-          </a>
-        </div>
-      </section>
-    </main>
+    /* Every folder: paper colour, grain, a tab on its left edge that overlaps the folder before it. */
+    .folder {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--paper, var(--cream));
+      box-shadow: -10px 0 22px rgba(0, 0, 0, .38);
+      transition: flex-grow .55s cubic-bezier(.3, .7, .2, 1);
+    }
+    .folder::after {
+      position: absolute;
+      inset: 0;
+      background: var(--grain);
+      mix-blend-mode: multiply;
+      opacity: .5;
+      pointer-events: none;
+      content: "";
+    }
+    .folder + .folder { margin-left: -.3rem; }
+    .folder:nth-child(1) { z-index: 1; }
+    .folder:nth-child(2) { z-index: 2; }
+    .folder:nth-child(3) { z-index: 3; }
+    .folder:nth-child(4) { z-index: 4; }
+    .folder:nth-child(5) { z-index: 5; }
+    .folder:nth-child(6) { z-index: 6; }
+    .folder:nth-child(7) { z-index: 7; }
 
-    <footer class="shell">RoUn · An evolving collection of AI bot worlds</footer>
-  </body>
+    .tab {
+      position: absolute;
+      top: calc(1.5rem + var(--n) * 6.5vh);
+      left: -2.1rem;
+      z-index: 2;
+      width: 2.4rem;
+      height: var(--tab-h);
+      margin: 0;
+      padding: .9rem 0;
+      border-radius: .7rem 0 0 .7rem;
+      background: var(--paper, var(--cream));
+      box-shadow: -6px 4px 12px rgba(0, 0, 0, .28);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font: 650 .68rem/1 var(--font);
+      font-stretch: 85%;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .tab::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--grain);
+      mix-blend-mode: multiply;
+      opacity: .5;
+      content: "";
+    }
+    .tab b { font-weight: 800; font-size: .8rem; letter-spacing: .04em; }
+
+    .sheet { position: absolute; inset: 0; overflow: hidden; }
+
+    /* The map fills the folder; it stays muted until the folder is open. */
+    .map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus, center);
+      filter: saturate(.35) contrast(.9) brightness(.92);
+      transition: filter .55s ease;
+    }
+    .folder--world .sheet::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 1;
+      width: 3.4rem;
+      background: var(--paper);
+      content: "";
+    }
+
+    /* The folder's name, running down its spine. */
+    .spine {
+      position: absolute;
+      top: calc(var(--tab-h) + 3rem + var(--n) * 6.5vh);
+      left: .95rem;
+      z-index: 2;
+      margin: 0;
+      writing-mode: vertical-rl;
+      font: 800 1.55rem/1 var(--font);
+      font-stretch: 112%;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .card {
+      position: absolute;
+      right: clamp(1rem, 2.4vw, 2rem);
+      bottom: clamp(1rem, 3vh, 2rem);
+      left: 4.6rem;
+      z-index: 3;
+      max-width: 27rem;
+      padding: 1.3rem 1.4rem 1.2rem;
+      border-radius: .35rem;
+      background: var(--cream);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+      opacity: 0;
+      transform: translateY(.8rem);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .4s ease;
+    }
+    .card h2 {
+      margin: 0 0 .15rem;
+      font: 800 clamp(1.6rem, 2.6vw, 2.3rem)/.98 var(--font);
+      font-stretch: 110%;
+      letter-spacing: -.02em;
+    }
+    .card .what { margin: 0 0 .7rem; color: #5b584c; font-size: .8rem; font-stretch: 85%; }
+    .card p { margin: 0; max-width: 34em; font-size: .9rem; }
+    .ways { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .ways a {
+      display: inline-block;
+      padding: .5rem .8rem .45rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 2rem;
+      font: 650 .8rem/1 var(--font);
+      text-decoration: none;
+    }
+    .ways a:hover { background: var(--ink); color: var(--cream); }
+    .ways li:first-child a { background: var(--ink); color: var(--cream); }
+    .ways li:first-child a:hover { background: var(--accent, #000); border-color: var(--accent, #000); }
+
+    /* Open: the folder pointed at, or the one with focus. With nothing pointed at, the first world stays open. */
+    .folder--world:hover,
+    .folder--world:focus-within,
+    .drawer:not(:hover):not(:focus-within) .folder.is-default { flex-grow: 5.5; }
+    .folder--tool:hover,
+    .folder--tool:focus-within { flex-grow: 3; }
+    .folder--world:hover .map,
+    .folder--world:focus-within .map,
+    .drawer:not(:hover):not(:focus-within) .is-default .map { filter: none; }
+    .folder--world:hover .card,
+    .folder--world:focus-within .card,
+    .folder--tool:hover .card,
+    .folder--tool:focus-within .card,
+    .drawer:not(:hover):not(:focus-within) .is-default .card { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* The tools: no map, so the paper itself carries the type. */
+    .folder--tool { --paper: var(--cream); }
+    .folder--tool .card { min-width: 15rem; background: none; box-shadow: none; }
+    .folder--tool .card h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+    .folder--dark { --paper: #2b2a25; color: var(--cream); }
+    .folder--dark .ways a { border-color: var(--cream); }
+    .folder--dark .ways li:first-child a { background: var(--cream); color: var(--ink); }
+    .folder--dark .card .what { color: #a8a395; }
+
+    /* The title folder. */
+    .folder--title { --paper: var(--olive); flex: 0 0 clamp(9rem, 13vw, 12rem); }
+    .folder--title .sheet { display: flex; flex-direction: column; padding: 1.4rem 1.1rem 1.2rem 1.2rem; }
+    .folder--title h1 {
+      flex: 1;
+      min-height: 0;
+      margin: 0;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: #3a382e;
+      font: 900 clamp(4.5rem, 10.5vh, 7.4rem)/.82 var(--font);
+      font-stretch: 125%;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .folder--title .intro { margin: 1rem 0 0; color: #2e2c24; font-size: .8rem; line-height: 1.4; }
+    .folder--title .file { margin: .9rem 0 0; font: 700 .66rem/1 var(--font); letter-spacing: .08em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .folder, .map, .card { transition: none; }
+    }
+
+    /* Narrow screens: the folders lie in a stack, each one open. */
+    @media (max-width: 899px) {
+      .drawer { display: block; height: auto; min-height: 0; padding: 0; }
+      .folder { box-shadow: 0 -8px 18px rgba(0, 0, 0, .35); }
+      .folder + .folder { margin: 1.4rem 0 0; }
+      .tab {
+        top: -1.7rem;
+        left: calc(1rem + var(--n) * 2.6rem);
+        width: auto;
+        height: 2rem;
+        padding: 0 .9rem;
+        border-radius: .6rem .6rem 0 0;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, .25);
+        writing-mode: horizontal-tb;
+      }
+      .sheet { position: relative; }
+      .folder--world .sheet::before { display: none; }
+      .map { position: relative; display: block; height: 46vw; min-height: 12rem; filter: none; }
+      .spine { display: none; }
+      .card { position: relative; inset: auto; max-width: none; margin: -2.2rem 1rem 1.4rem; opacity: 1; transform: none; pointer-events: auto; }
+      .folder--tool .card { margin: 0; padding: 1.6rem 1.2rem 1.6rem; min-width: 0; }
+      .folder--title { flex: none; }
+      .folder--title .sheet { padding: 2.2rem 1.2rem 1.6rem; }
+      .folder--title h1 { writing-mode: horizontal-tb; transform: none; font-size: clamp(3.4rem, 17vw, 6rem); white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="drawer">
+    <section class="folder folder--title" aria-labelledby="title">
+      <div class="sheet">
+        <h1 id="title">Where to?</h1>
+        <p class="intro">RoUn’s bot worlds, each with its map and wiki, and the tools that build them. Open a folder.</p>
+        <p class="file">ROUN_ATLAS // 01–06</p>
+      </div>
+    </section>
+
+    <article class="folder folder--world is-default" style="--n:0; --paper:#9a8f78; --accent:#a04a22; --focus:42% 45%" aria-labelledby="karden">
+      <p class="tab" aria-hidden="true">WORLD_01 // <b>KARDEN</b></p>
+      <div class="sheet">
+        <img class="map" src="assets/atlas/karden.jpg" alt="" width="1600" height="1067">
+        <p class="spine" aria-hidden="true">Karden</p>
+        <div class="card">
+          <h2 id="karden">Karden</h2>
+          <p class="what">Shared world wiki, English and Korean</p>
+          <p>A kingdom held by the houses that kept its roads: the world behind Jude Ash, Garrick, Ser Vartan and Father Ambrose.</p>
+          <ul class="ways">
+            <li><a href="karden/">Open the wiki</a></li>
+            <li><a href="karden/en/index.html#map">See the map</a></li>
+            <li><a href="karden/ko/index.html" lang="ko">한국어판</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="folder folder--world" style="--n:1; --paper:var(--dusk); --accent:#6a2c5a; --focus:50% 40%" aria-labelledby="lysara">
+      <p class="tab" aria-hidden="true">WORLD_02 // <b>LYSARA</b></p>
+      <div class="sheet">
+        <img class="map" src="assets/atlas/lysara.webp" alt="" width="1190" height="1322" loading="lazy">
+        <p class="spine" aria-hidden="true">Lysara</p>
+        <div class="card">
+          <h2 id="lysara">Matchmaker Witch GM</h2>
+          <p class="what">Lysara, capital of the Veyrian Empire</p>
+          <p>The social season is open. Marriage is a merger, reputation is property, and everyone is watching.</p>
+          <ul class="ways">
+            <li><a href="https://allmi.github.io/RoUn-Matchmaker-Witch-GM/map/">See the map</a></li>
+            <li><a href="https://allmi.github.io/RoUn-Matchmaker-Witch-GM/companion/">Veyria Companion</a></li>
+            <li><a href="https://allmi.github.io/RoUn-Matchmaker-Witch-GM/">Bot page</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="folder folder--world" style="--n:2; --paper:var(--slate); --accent:#1d4e9e; --focus:50% 50%" aria-labelledby="arena">
+      <p class="tab" aria-hidden="true">WORLD_03 // <b>ARENA</b></p>
+      <div class="sheet">
+        <img class="map" src="assets/atlas/arena.jpg" alt="" width="1600" height="1000" loading="lazy">
+        <p class="spine" aria-hidden="true">Arena</p>
+        <div class="card">
+          <h2 id="arena">Claiming Arena RPG</h2>
+          <p class="what">The Ring City</p>
+          <p>A city built around combat, wagers and reputation: six districts around the Grand Arena, each with its own crowd and risks.</p>
+          <ul class="ways">
+            <li><a href="https://allmi.github.io/RoUn-Claiming-Arena-RPG/map/">See the city guide</a></li>
+            <li><a href="https://allmi.github.io/RoUn-Claiming-Arena-RPG/">Bot page</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="folder folder--world" style="--n:3; --paper:var(--kraft); --accent:#7a4b23; --focus:55% 60%" aria-labelledby="bellgrave">
+      <p class="tab" aria-hidden="true">WORLD_04 // <b>BELLGRAVE</b></p>
+      <div class="sheet">
+        <img class="map" src="assets/atlas/bellgrave.jpg" alt="" width="1600" height="883" loading="lazy">
+        <p class="spine" aria-hidden="true">Bellgrave</p>
+        <div class="card">
+          <h2 id="bellgrave">Modern Omegaverse City Life</h2>
+          <p class="what">The City of Bellgrave</p>
+          <p>A modern river city. Walk its districts, see who works where, and find the places worth a visit.</p>
+          <ul class="ways">
+            <li><a href="https://allmi.github.io/RoUn-City-Life/map/">See the map</a></li>
+            <li><a href="https://allmi.github.io/RoUn-City-Life/people/">People</a></li>
+            <li><a href="https://allmi.github.io/RoUn-City-Life/">City hall</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="folder folder--tool" style="--n:4" aria-labelledby="engine">
+      <p class="tab" aria-hidden="true">TOOL_01 // <b>ENGINE</b></p>
+      <div class="sheet">
+        <p class="spine" aria-hidden="true">Engine</p>
+        <div class="card">
+          <h2 id="engine">Narrative engine</h2>
+          <p class="what">For bot makers</p>
+          <p>Build an engine stack for your bot, or start from a story problem and find the chunk that fixes it.</p>
+          <ul class="ways">
+            <li><a href="RoUn%20Narrative%20System/">Engine Stack Builder</a></li>
+            <li><a href="RoUn%20Narrative%20System/roun_engines_symptom_chunk_index_v1_5.html">Symptom index</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="folder folder--tool folder--dark" style="--n:5" aria-labelledby="workshop">
+      <p class="tab" aria-hidden="true">TOOL_02 // <b>WORKSHOP</b></p>
+      <div class="sheet">
+        <p class="spine" aria-hidden="true">Lorebooks</p>
+        <div class="card">
+          <h2 id="workshop">Lorebook Workshop</h2>
+          <p class="what">For Saucepan lorebooks</p>
+          <p>Turn setting material into lorebook cards, check Hooks, and see what your bot still needs.</p>
+          <ul class="ways">
+            <li><a href="lorebook-workshop/">Get the workshop</a></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
 </html>
