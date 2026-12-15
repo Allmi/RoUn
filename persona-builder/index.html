@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="같은 캐릭터를 여러 봇에서 쓸 때, 봇마다 필요한 설정만 골라 페르소나를 만들어요." data-ko="같은 캐릭터를 여러 봇에서 쓸 때, 봇마다 필요한 설정만 골라 페르소나를 만들어요." data-en="Using one character across several bots? Pick only the settings each bot needs and build its persona.">
+  <title>Modular Persona Builder</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .intro { max-width: 68rem; margin: 0 auto; display: grid; gap: 1.6rem; }
+    .intro-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .intro-brand { display: flex; align-items: center; gap: .7rem; }
+    .intro-brand .logo { margin: 0; }
+    .intro-lang { display: inline-flex; gap: .3rem; padding: .2rem; background: var(--card); border-radius: 99rem; box-shadow: var(--shadow); }
+    .intro-lang button { min-height: 2rem; padding: .1rem .8rem; border-radius: 99rem; }
+    /* 군중 그림은 오른쪽·아래에 캐릭터가 몰려 있고 왼쪽이 비어 있다. 그 빈 곳에 글을 올린다. */
+    /* 그림 비율 그대로(잘리지 않게) 깔고, 비어 있는 왼쪽 위에 글을 둔다. 왼쪽 아래 캐릭터는 가리지 않는다. */
+    .hero { position: relative; overflow: hidden; border-radius: 1.1rem; background: #eae9f3; aspect-ratio: 1672 / 941;
+      padding: clamp(1.4rem, 3.4vw, 2.8rem); box-shadow: var(--shadow); }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 52% 72% at 0 0, #eae9f3 0 55%, #eae9f300 100%); }
+    .hero-copy { position: relative; max-width: 34%; word-break: keep-all; }
+    .intro .lead, .features li { word-break: keep-all; }
+    .hero .lead { font-size: 1rem; }
+    .hero .big-actions { grid-template-columns: 1fr 1fr; max-width: none; margin-top: 1.1rem; }
+    .hero .small-link { margin-top: .6rem; }
+    .how { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; }
+    .how h2 { font-size: 1.15rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4.4vw, 2.7rem); line-height: 1.12; letter-spacing: -.02em; }
+    .lead { margin-top: .9rem; font-size: 1.08rem; color: var(--ink); line-height: 1.6; }
+    .intro .big-actions { display: grid; gap: .6rem; margin-top: 1.4rem; max-width: 22rem; }
+    .intro a.button-like { min-height: 3.1rem; font-size: 1rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .intro a.button-like.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .intro a.button-like.primary:hover { background: #3a3a42; color: #fff; }
+    .intro a.plain { font-size: .9rem; }
+    .intro .small-link { margin-top: .9rem; }
+    .features { display: grid; gap: .55rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .features li { display: flex; align-items: center; gap: .6rem; font-size: .95rem; }
+    .features li::before { content: ""; flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--dot-color, var(--gray)); }
+    .features li:nth-child(1) { --dot-color: var(--purple); }
+    .features li:nth-child(2) { --dot-color: var(--green); }
+    .features li:nth-child(3) { --dot-color: var(--blue); }
+    .art { padding: .6rem; border-radius: 1.1rem; background-color: var(--page);
+      background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px); background-size: 1.15rem 1.15rem; box-shadow: inset 0 .15rem .5rem #0001; }
+    .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 .35rem .4rem #0000001c); }
+    .card-title { font-size: 15px; font-weight: 700; fill: var(--ink); }
+    .card-sub { font-size: 11.5px; fill: var(--muted); }
+    .out-line { font: 11.5px ui-monospace, "Cascadia Mono", Consolas, monospace; fill: var(--ink); }
+    .chip-text { font-size: 11.5px; font-weight: 700; fill: #fff; }
+    .tone-purple { fill: var(--purple); stroke: var(--purple); }
+    .tone-blue { fill: var(--blue); stroke: var(--blue); }
+    .tone-orange { fill: var(--orange); stroke: var(--orange); }
+    .tone-ink { fill: var(--ink); stroke: var(--ink); }
+    .wire-line { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+    .wire-line.purple { stroke: var(--purple); }
+    .wire-line.blue { stroke: var(--blue); animation: flow 1.2s linear infinite, show-b 8s ease-in-out infinite; }
+    .wire-line.orange { stroke: var(--orange); }
+    .port-dot { stroke: var(--card); stroke-width: 2; }
+    .phase-a { animation: show-a 8s ease-in-out infinite; }
+    .phase-b { animation: show-b 8s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    @keyframes show-a { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes show-b { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    /* 움직임을 줄이는 설정이면 멈춘 그림(판타지 상태)만 보여 준다. */
+    @media (prefers-reduced-motion: reduce) {
+      .wire-line, .wire-line.blue, .phase-a, .phase-b { animation: none; }
+      .wire-line { stroke-dasharray: none; }
+      .phase-a { opacity: 0; }
+      .phase-b { opacity: 1; }
+    }
+    @media (max-width: 52rem) {
+      .how { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* 좁은 화면: 글이 캐릭터를 덮지 않게 그림을 위에 띠로 두고 글은 그 아래에. */
+    @media (max-width: 75rem) {
+      .hero { aspect-ratio: auto; padding: 0; }
+      .hero::before { display: none; }
+      .hero-img { position: static; display: block; height: auto; aspect-ratio: 16 / 9; object-position: 70% 60%; }
+      .hero-copy { max-width: 34rem; padding: 1.4rem 1.4rem 1.6rem; }
+    }
+    @media (max-width: 46rem) {
+      .hero-img { aspect-ratio: 4 / 3; object-position: 72% 70%; }
+      .hero .big-actions { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell intro-shell" style="grid-template-columns: minmax(0, 1fr)">
+    <div class="stage">
+      <div class="intro">
+        <header class="intro-bar">
+          <div class="intro-brand">
+            <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7h8M7 9l4 7M17 9l-4 7"/></svg></div>
+          </div>
+          <div class="intro-lang" role="group" aria-label="Language">
+            <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+        </header>
+        <main class="hero">
+          <img class="hero-img" src="assets/hero-1672.webp" srcset="assets/hero-900.webp 900w, assets/hero-1672.webp 1672w"
+            sizes="(max-width: 46rem) 100vw, 68rem" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+          <div class="hero-copy">
+            <h1>Modular Persona Builder</h1>
+            <p class="lead" data-ko="같은 캐릭터를 여러 봇에서 쓸 때, 봇마다 필요한 설정만 골라 페르소나를 만들어요." data-en="Using one character across several bots? Pick only the settings each bot needs and build its persona.">같은 캐릭터를 여러 봇에서 쓸 때, 봇마다 필요한 설정만 골라 페르소나를 만들어요.</p>
+            <div class="big-actions">
+              <a id="start-ko" class="button-like primary" href="app.html?lang=ko&amp;demo=1&amp;tour=1">한국어로 시작</a>
+              <a id="start-en" class="button-like" href="app.html?lang=en&amp;demo=1&amp;tour=1">Start in English</a>
+            </div>
+            <p class="small-link"><a id="plain" class="plain" href="app.html?lang=ko" data-ko="투어 없이 바로 열기" data-en="Open without the tour">투어 없이 바로 열기</a></p>
+          </div>
+        </main>
+        <section class="how" aria-labelledby="how-title">
+          <div>
+            <h2 id="how-title" data-ko="어떻게 쓰나요" data-en="How it works">어떻게 쓰나요</h2>
+            <ul class="features">
+              <li data-ko="봇마다 다른 설정만 골라 담기" data-en="Pick only the settings each bot needs">봇마다 다른 설정만 골라 담기</li>
+              <li data-ko="이미지 여러 장과 폴더 불러오기" data-en="Many images, and import a whole folder">이미지 여러 장과 폴더 불러오기</li>
+              <li data-ko="모든 데이터는 이 브라우저에만 저장" data-en="All data stays in this browser">모든 데이터는 이 브라우저에만 저장</li>
+            </ul>
+          </div>
+          <div class="art">
+            <svg viewBox="0 0 640 320" role="img" aria-labelledby="art-title">
+              <title id="art-title" data-ko="코어, 공용 모듈, 이번 봇 설정이 선으로 이어져 하나의 페르소나로 모이는 그림" data-en="Core, shared modules, and this bot's setup connected by lines into one persona">코어, 공용 모듈, 이번 봇 설정이 선으로 이어져 하나의 페르소나로 모이는 그림</title>
+              <path class="wire-line purple" d="M190 59 C300 59 300 160 410 160"/>
+              <path class="wire-line blue" d="M190 160 C300 160 300 160 410 160"/>
+              <path class="wire-line orange" d="M190 261 C300 261 300 160 410 160"/>
+
+              <rect class="card" x="20" y="24" width="170" height="70" rx="14"/>
+              <circle class="port-dot tone-purple" cx="190" cy="59" r="6"/>
+              <text class="card-title" x="38" y="53" data-ko="페르소나 코어" data-en="Persona core">페르소나 코어</text>
+              <text class="card-sub" x="38" y="73" data-ko="이름 · 외모 · 말투" data-en="name · looks · voice">이름 · 외모 · 말투</text>
+
+              <rect class="card" x="20" y="125" width="170" height="70" rx="14"/>
+              <circle class="port-dot tone-blue" cx="190" cy="160" r="6"/>
+              <text class="card-title" x="38" y="154" data-ko="공용 모듈" data-en="Shared modules">공용 모듈</text>
+              <text class="card-sub" x="38" y="174" data-ko="늑대 귀 · 종족 능력" data-en="wolf ears · abilities">늑대 귀 · 종족 능력</text>
+
+              <rect class="card" x="20" y="226" width="170" height="70" rx="14"/>
+              <circle class="port-dot tone-orange" cx="190" cy="261" r="6"/>
+              <text class="card-title" x="38" y="255" data-ko="이번 봇 설정" data-en="This bot's setup">이번 봇 설정</text>
+              <text class="card-sub" x="38" y="275" data-ko="역할 · 관계 · 시작 상황" data-en="role · relationship · start">역할 · 관계 · 시작 상황</text>
+
+              <rect class="card" x="410" y="52" width="222" height="216" rx="14"/>
+              <circle class="port-dot tone-ink" cx="410" cy="160" r="6"/>
+              <text class="card-title" x="428" y="82" data-ko="복사할 페르소나" data-en="Persona to copy">복사할 페르소나</text>
+              <text class="out-line" x="428" y="112">Name: Rowan Vale</text>
+              <text class="out-line" x="428" y="132">Pronouns: they/them</text>
+
+              <g class="phase-a">
+                <rect class="tone-orange" x="428" y="150" width="62" height="22" rx="11"/>
+                <text class="chip-text" x="459" y="165" text-anchor="middle" data-ko="현대물" data-en="Modern">현대물</text>
+                <text class="out-line" x="428" y="196">Role: Radio producer</text>
+                <text class="out-line" x="428" y="216">Relationship: coworkers</text>
+              </g>
+              <g class="phase-b">
+                <rect class="tone-purple" x="428" y="150" width="62" height="22" rx="11"/>
+                <text class="chip-text" x="459" y="165" text-anchor="middle" data-ko="판타지" data-en="Fantasy">판타지</text>
+                <rect class="tone-blue" x="498" y="150" width="82" height="22" rx="11"/>
+                <text class="chip-text" x="539" y="165" text-anchor="middle" data-ko="늑대 귀" data-en="Wolf ears">늑대 귀</text>
+                <text class="out-line" x="428" y="196">Role: Mountain guide</text>
+                <text class="out-line" x="428" y="216">White wolf ears, pale tail</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
+      const show = () => {
+        document.documentElement.lang = lang;
+        for (const element of document.querySelectorAll('[data-ko]')) {
+          if (element.localName === 'meta') element.setAttribute('content', element.dataset[lang]);
+          else element.textContent = element.dataset[lang];
+        }
+        for (const button of document.querySelectorAll('[data-lang]')) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+        document.querySelector('#plain').href = `app.html?lang=${lang}`;
+        document.querySelector('#start-ko').classList.toggle('primary', lang === 'ko');
+        document.querySelector('#start-en').classList.toggle('primary', lang === 'en');
+      };
+      for (const button of document.querySelectorAll('[data-lang]')) {
+        button.addEventListener('click', () => {
+          lang = button.dataset.lang;
+          const url = new URL(location.href);
+          url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url);
+          show();
+        });
+      }
+      show();
+    })();
+  </script>
+</body>
+</html>
